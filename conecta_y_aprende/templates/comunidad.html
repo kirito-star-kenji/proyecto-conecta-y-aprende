@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="width: 100%; max-width: 800px;">
+    
+    <h2 class="mb-4">👥 Comunidad Conecta y Aprende</h2>
+    
+    <div class="glass-panel mb-5" style="background: rgba(76, 175, 80, 0.2);">
+        <form method="POST" action="/comunidad" enctype="multipart/form-data">
+            <label>Comparte tu avance o una duda:</label>
+            <textarea name="comentario" class="glass-input" rows="3" required></textarea>
+            
+            <label>Sube una foto de tu proyecto (opcional):</label>
+            <input type="file" name="foto" class="glass-input" accept="image/*" style="padding: 5px;">
+            
+            <button type="submit" class="btn-verde mt-2">Publicar</button>
+        </form>
+    </div>
+
+    <h3>Últimas Publicaciones</h3>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        {% for post in publicaciones %}
+        <div class="glass-panel" style="background: rgba(255, 255, 255, 0.1);">
+            <h5 style="color: #4CAF50; margin-top: 0;">@{{ post.usuario }}</h5>
+            <p>{{ post.comentario }}</p>
+            {% if post.foto %}
+                <img src="{{ url_for('static', filename='uploads/' + post.foto) }}" alt="Foto de la comunidad" style="max-width: 100%; border-radius: 10px;">
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

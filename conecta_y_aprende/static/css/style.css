@@ -1,0 +1,60 @@
+/* Importamos una fuente amigable y limpia */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Fondo temporal, lo ideal es poner una imagen de paisaje real de fondo */
+    background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* Efecto Glassmorphism (Cristal) */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.15); /* Blanco transparente */
+    backdrop-filter: blur(12px); /* El efecto de desenfoque del fondo */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Paleta de colores basada en tus imágenes */
+.btn-verde {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-verde:hover {
+    background-color: #388E3C;
+    transform: translateY(-3px); /* Animación de flotar */
+}
+
+.btn-cafe {
+    background-color: #8D6E63;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Inputs transparentes para el login */
+.glass-input {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.glass-input::placeholder {
+    color: #ddd;
+}

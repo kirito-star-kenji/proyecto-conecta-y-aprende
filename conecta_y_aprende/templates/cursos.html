@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 90%; max-width: 1100px;">
+    
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-weight: 600;">Áreas de Aprendizaje</h1>
+        <p>Selecciona el oficio en el que deseas desarrollarte hoy. Recuerda que cada uno tiene 5 niveles.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+        
+        <div class="glass-panel" style="background: rgba(76, 175, 80, 0.25);">
+            <div style="font-size: 40px; margin-bottom: 10px;">🧶</div>
+            <h3>Oficio Productivo</h3>
+            <p style="font-size: 13px; min-height: 40px;">Aprende a crear artesanías, velas y pulseras para generar tus propios ingresos.</p>
+            <a href="/curso/productivo" class="btn-verde" style="display: block; text-align: center; text-decoration: none;">Ver Niveles</a>
+        </div>
+
+        <div class="glass-panel" style="background: rgba(141, 110, 99, 0.3);">
+            <div style="font-size: 40px; margin-bottom: 10px;">🎨</div>
+            <h3>Oficio Artístico</h3>
+            <p style="font-size: 13px; min-height: 40px;">Domina la pintura, el dibujo y descubre el arte como herramienta de expresión.</p>
+            <a href="/curso/artistico" class="btn-cafe" style="display: block; text-align: center; text-decoration: none; padding: 12px; transition: 0.3s;">Ver Niveles</a>
+        </div>
+
+        <div class="glass-panel" style="background: rgba(56, 142, 60, 0.3);">
+            <div style="font-size: 40px; margin-bottom: 10px;">🪴</div>
+            <h3>Jardinería y Bonsáis</h3>
+            <p style="font-size: 13px; min-height: 40px;">Conoce los tipos de suelo, siembra y el arte de mantener un bonsái.</p>
+            <a href="/curso/jardineria" class="btn-verde" style="display: block; text-align: center; text-decoration: none;">Ver Niveles</a>
+        </div>
+
+        <div class="glass-panel" style="background: rgba(215, 168, 105, 0.25);">
+            <div style="font-size: 40px; margin-bottom: 10px;">🎭</div>
+            <h3>Oficio Cultural</h3>
+            <p style="font-size: 13px; min-height: 40px;">Investiga tradiciones, organiza eventos y promueve la identidad de tu comunidad.</p>
+            <a href="/curso/cultural" style="background-color: #D7A869; color: white; border: none; padding: 12px; border-radius: 10px; display: block; text-align: center; text-decoration: none; font-weight: 600;">Ver Niveles</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

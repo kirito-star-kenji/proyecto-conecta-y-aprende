@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conecta y Aprende</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% if session.get('usuario') %}
+    <nav style="background: rgba(46, 125, 50, 0.8); padding: 15px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(10px);">
+        <div>
+            <h2 style="margin: 0; font-size: 20px;">🌱 Conecta y Aprende</h2>
+        </div>
+        <div>
+            <a href="/home" style="color: white; text-decoration: none; margin-right: 20px; font-weight: 600;">🏠 Volver al Inicio</a>
+            <a href="/logout" style="color: #ffcccc; text-decoration: none;">Cerrar Sesión</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div style="padding: 40px; display: flex; justify-content: center;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

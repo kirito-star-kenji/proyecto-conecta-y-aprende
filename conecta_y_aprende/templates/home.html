@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 80%; max-width: 1000px;">
+    
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1>Hola, {{ usuario }}</h1>
+        <p>¿Qué te gustaría explorar hoy?</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        
+        <a href="/progreso" style="text-decoration: none; color: inherit;">
+            <div class="glass-panel" style="text-align: center; background: rgba(141, 110, 99, 0.4);">
+                <h1 style="font-size: 50px; margin: 0;">📊</h1>
+                <h3>Mi Progreso</h3>
+                <p style="font-size: 12px;">Revisa tus calificaciones y avance.</p>
+            </div>
+        </a>
+
+        <a href="/cursos" style="text-decoration: none; color: inherit;">
+            <div class="glass-panel" style="text-align: center; background: rgba(76, 175, 80, 0.4);">
+                <h1 style="font-size: 50px; margin: 0;">🌱</h1>
+                <h3>Cursos y Áreas</h3>
+                <p style="font-size: 12px;">Accede a los oficios y niveles.</p>
+            </div>
+        </a>
+
+        <a href="/comunidad" style="text-decoration: none; color: inherit;">
+            <div class="glass-panel" style="text-align: center; background: rgba(255, 255, 255, 0.2);">
+                <h1 style="font-size: 50px; margin: 0;">👥</h1>
+                <h3>Comunidad</h3>
+                <p style="font-size: 12px;">Comparte fotos y opiniones.</p>
+            </div>
+        </a>
+
+    </div>
+</div>
+{% endblock %}

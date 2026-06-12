@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 90%; max-width: 900px;">
+    
+    <a href="/cursos" style="color: #fff; text-decoration: none; margin-bottom: 20px; display: inline-block;">
+        ⬅️ Volver a las Áreas
+    </a>
+
+    <div class="glass-panel text-center mb-4" style="background: rgba(76, 175, 80, 0.4);">
+        {% if area == 'productivo' %}
+            <h1 style="margin: 0;">🧶 Oficio Productivo</h1>
+            <p>Aprende el arte de las artesanías y genera ingresos.</p>
+        {% elif area == 'artistico' %}
+            <h1 style="margin: 0;">🎨 Oficio Artístico</h1>
+            <p>Expresa tu creatividad a través del dibujo y la pintura.</p>
+        {% else %}
+            <h1 style="margin: 0;">🌱 {{ area|capitalize }}</h1>
+        {% endif %}
+    </div>
+
+    <div class="glass-panel mb-4" style="background: rgba(255, 255, 255, 0.1);">
+        <h3>Introducción al Área</h3>
+        <p>Aquí pones la introducción general en texto que le dará la bienvenida al usuario al curso completo.</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+            <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 15px; text-align: center;">
+                <h5>Infografía General</h5>
+                <img src="{{ url_for('static', filename='img/tu_infografia.jpg') }}" alt="Infografía" style="max-width: 100%; border-radius: 10px;">
+            </div>
+
+            <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 15px; text-align: center;">
+                <h5>Video Introductorio</h5>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/TU_ID_DE_VIDEO" frameborder="0" allowfullscreen style="border-radius: 10px;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Tus Niveles de Aprendizaje</h3>
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <div class="glass-panel" style="background: rgba(76, 175, 80, 0.2); display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <div>
+                <h4 style="margin: 0;">🟢 Nivel 1: Primer Paso</h4>
+                <p style="margin: 5px 0 0 0; font-size: 14px;">Conceptos básicos, materiales y beneficios.</p>
+            </div>
+            <a href="/nivel/{{ area }}/1" class="btn-verde">Estudiar Nivel 1</a>
+        </div>
+
+        <div class="glass-panel" style="background: rgba(255, 193, 7, 0.2); display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <div>
+                <h4 style="margin: 0;">🟡 Nivel 2: Aprende Haciendo</h4>
+                <p style="margin: 5px 0 0 0; font-size: 14px;">Práctica guiada y uso correcto de herramientas.</p>
+            </div>
+            <a href="/quiz/{{ area }}/2" class="btn-verde" style="background-color: #D4AF37;">Ir al Quiz del Nivel 2</a>
+        </div>
+
+        </div>
+</div>
+{% endblock %}

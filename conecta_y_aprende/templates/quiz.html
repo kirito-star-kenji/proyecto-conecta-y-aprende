@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 700px;">
+    
+    <a href="/curso/{{ area }}" style="color: #fff; text-decoration: none; margin-bottom: 20px; display: inline-block;">
+        ⬅️ Cancelar y volver a los niveles
+    </a>
+
+    <div class="glass-panel" style="background: rgba(0, 0, 0, 0.3);">
+        
+        <div style="text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 25px;">
+            <h2 style="margin: 0; color: #81C784;">Evaluación de Conocimientos</h2>
+            <p>Área: <span style="text-transform: capitalize;">{{ area }}</span> | Nivel: {{ nivel }}</p>
+        </div>
+
+        <form method="POST" action="/enviar_quiz/{{ area }}/{{ nivel }}">
+            
+            <div style="margin-bottom: 25px;">
+                <h5 style="margin-bottom: 10px;">1. [Escribe aquí tu primera pregunta sobre el tema]</h5>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q1" value="opcion_a" required> A) [Opción A]
+                    </label>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q1" value="opcion_b"> B) [Opción B]
+                    </label>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q1" value="opcion_c"> C) [Opción C]
+                    </label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <h5 style="margin-bottom: 10px;">2. [Escribe aquí tu segunda pregunta]</h5>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q2" value="opcion_a" required> A) [Opción A]
+                    </label>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q2" value="opcion_b"> B) [Opción B]
+                    </label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <h5 style="margin-bottom: 10px;">3. [Escribe aquí tu tercera pregunta]</h5>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q3" value="opcion_a" required> A) Verdadero
+                    </label>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="radio" name="q3" value="opcion_b"> B) Falso
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-verde" style="width: 100%; font-size: 18px; padding: 15px;">Enviar Respuestas y Ver Puntaje</button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

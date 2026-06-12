@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel" style="width: 350px;">
+    <h2>Login</h2>
+    <p style="font-size: 14px; margin-bottom: 30px;">Bienvenido de nuevo, por favor inicia sesión.</p>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p style="color: #ffcccc; font-size: 14px;">{{ messages[0] }}</p>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/">
+        <label>Nombre de Usuario</label>
+        <input type="text" name="username" class="glass-input" required>
+        
+        <label>Contraseña</label>
+        <input type="password" name="password" class="glass-input" required>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 20px;">
+            <label><input type="checkbox"> Recordarme</label>
+            <a href="#" style="color: white;">¿Olvidaste tu contraseña?</a>
+        </div>
+        
+        <button type="submit" class="btn-verde" style="width: 100%;">Ingresar</button>
+    </form>
+    
+    <p style="text-align: center; font-size: 12px; margin-top: 20px;">
+        ¿No tienes cuenta? <a href="/registro" style="color: #4CAF50; font-weight: bold;">Regístrate</a>
+    </p>
+</div>
+{% endblock %}

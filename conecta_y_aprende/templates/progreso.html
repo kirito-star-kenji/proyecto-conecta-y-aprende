@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 90%; max-width: 900px;">
+    
+    <a href="/home" style="color: #fff; text-decoration: none; margin-bottom: 20px; display: inline-block;">
+        ⬅️ Volver al Menú Principal
+    </a>
+
+    <div class="glass-panel" style="background: rgba(255, 255, 255, 0.1);">
+        
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="color: #A5D6A7; font-weight: 600; font-size: 36px;">📊 Tu Progreso</h2>
+            <p style="font-size: 15px; color: #E0E0E0;">Revisa tu avance en cada uno de los oficios. ¡Completa los niveles y llena tus barras al 100%!</p>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 18px;">🧶 Oficio Productivo</span>
+                <span style="font-weight: bold;">{{ usuario.progreso.productivo }}%</span>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); border-radius: 15px; width: 100%; height: 25px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                <div style="background-color: #4CAF50; width: {{ usuario.progreso.productivo }}%; height: 100%; border-radius: 15px; transition: width 1s ease-in-out;"></div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 18px;">🎨 Oficio Artístico</span>
+                <span style="font-weight: bold;">{{ usuario.progreso.artistico }}%</span>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); border-radius: 15px; width: 100%; height: 25px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                <div style="background-color: #8D6E63; width: {{ usuario.progreso.artistico }}%; height: 100%; border-radius: 15px; transition: width 1s ease-in-out;"></div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 18px;">🪴 Jardinería y Bonsáis</span>
+                <span style="font-weight: bold;">{{ usuario.progreso.jardineria }}%</span>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); border-radius: 15px; width: 100%; height: 25px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                <div style="background-color: #81C784; width: {{ usuario.progreso.jardineria }}%; height: 100%; border-radius: 15px; transition: width 1s ease-in-out;"></div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 18px;">🎭 Oficio Cultural</span>
+                <span style="font-weight: bold;">{{ usuario.progreso.cultural }}%</span>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); border-radius: 15px; width: 100%; height: 25px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                <div style="background-color: #D7A869; width: {{ usuario.progreso.cultural }}%; height: 100%; border-radius: 15px; transition: width 1s ease-in-out;"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p style="font-size: 14px; color: #ddd;">El progreso se actualiza automáticamente al aprobar los quizzes de cada nivel.</p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

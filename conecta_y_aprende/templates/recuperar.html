@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-panel" style="width: 350px;">
+    <h2>Recuperar Contraseña</h2>
+    <p style="font-size: 14px; margin-bottom: 20px;">Ingresa tus datos para crear una nueva contraseña.</p>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p style="color: #ffcccc; font-size: 14px;">{{ messages[0] }}</p>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/recuperar">
+        <label>Nombre de Usuario</label>
+        <input type="text" name="username" class="glass-input" required>
+        
+        <label>Correo Electrónico</label>
+        <input type="email" name="correo" class="glass-input" required>
+        
+        <label>Nueva Contraseña</label>
+        <input type="password" name="nueva_password" class="glass-input" required>
+        
+        <button type="submit" class="btn-verde" style="width: 100%;">Actualizar Contraseña</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px;">
+        <a href="/" style="color: white; font-size: 12px;">Volver al Login</a>
+    </p>
+</div>
+{% endblock %}
